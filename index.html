@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eliya France — Legal Writer & Researcher</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1a2744;
+      --gold: #b8952a;
+      --light-gold: #f5edd8;
+      --gray: #4a5568;
+      --light-gray: #f7f8fa;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --font: 'Georgia', 'Times New Roman', serif;
+      --sans: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--navy);
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2.5rem;
+      height: 60px;
+    }
+    nav .logo {
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      margin-top: 60px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 6rem 2.5rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      align-items: center;
+      gap: 3rem;
+      max-width: 1000px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: normal;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.15;
+    }
+    .hero-text .tagline {
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-text p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      border-radius: 3px;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--white);
+    }
+    .btn-gold:hover { background: #a0801f; }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: var(--white);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-photo {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      justify-self: center;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 5rem 2.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: 1.9rem;
+      font-weight: normal;
+      color: var(--navy);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+    .about-text p { margin-bottom: 1rem; color: var(--gray); font-size: 1rem; }
+    .credential-list { list-style: none; }
+    .credential-list li {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+      font-size: 0.95rem;
+      color: var(--gray);
+      align-items: flex-start;
+    }
+    .credential-list li::before {
+      content: '—';
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+    .credential-list strong { color: var(--navy); }
+
+    /* WRITING */
+    .writing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .article-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.25rem 1.4rem;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .article-card:hover {
+      border-color: var(--gold);
+      background: var(--light-gold);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .article-card .date {
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .article-card h3 {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--navy);
+      line-height: 1.4;
+    }
+    .article-card .pub {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--gray);
+    }
+    .see-all {
+      display: block;
+      text-align: center;
+      margin-top: 1.75rem;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+    }
+    .see-all:hover { text-decoration: underline; }
+
+    /* EXPERIENCE */
+    .timeline { margin-top: 1rem; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-date {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--gray);
+      text-align: right;
+      padding-top: 0.2rem;
+      letter-spacing: 0.03em;
+    }
+    .timeline-content h3 {
+      font-size: 1rem;
+      font-weight: bold;
+      color: var(--navy);
+      margin-bottom: 0.15rem;
+    }
+    .timeline-content .org {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    .timeline-content p {
+      font-size: 0.92rem;
+      color: var(--gray);
+      line-height: 1.6;
+    }
+
+    /* EDUCATION */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+    .edu-card {
+      background: var(--light-gray);
+      border-radius: 4px;
+      padding: 1.5rem;
+      border-left: 3px solid var(--gold);
+    }
+    .edu-card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 0.25rem; }
+    .edu-card .degree { font-size: 0.9rem; color: var(--gray); margin-bottom: 0.15rem; }
+    .edu-card .year {
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* CONTACT */
+    #contact {
+      background: var(--navy);
+      color: var(--white);
+      max-width: 100%;
+      padding: 5rem 2.5rem;
+    }
+    #contact .inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    #contact .section-label { color: rgba(255,255,255,0.5); }
+    #contact h2 { color: var(--white); border-color: var(--gold); }
+    #contact p { color: rgba(255,255,255,0.75); max-width: 480px; margin-bottom: 2rem; }
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #111827;
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 1.5rem;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+    }
+
+    @media (max-width: 700px) {
+      .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+      .hero-photo { display: none; }
+      .hero-text h1 { font-size: 2rem; }
+      .about-grid, .writing-grid, .edu-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .timeline-date { text-align: left; }
+      nav ul { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Eliya France</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="background: var(--navy); margin-top: 60px;">
+  <div class="hero" style="margin-top: 0; padding-top: 5rem; padding-bottom: 5rem;">
+    <div class="hero-text">
+      <div class="tagline">Legal Writer &amp; Researcher</div>
+      <h1>Eliya France</h1>
+      <p>
+        Deputy Editor of <em>AI &amp; the Law</em> at The National Law Review,
+        Senior Paralegal at Menkes Law Firm, and Master's candidate at Columbia University.
+        I write about the legal and policy dimensions of artificial intelligence
+        for an audience of 50,000+ legal professionals and policymakers.
+      </p>
+      <div class="hero-links">
+        <a href="#writing" class="btn btn-gold">Read My Writing</a>
+        <a href="https://www.linkedin.com/in/eliya-f-3b9b87213/" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://natlawreview.com/author/eliya-france" target="_blank" class="btn btn-outline">NLR Profile</a>
+      </div>
+    </div>
+    <img
+      class="hero-photo"
+      src="https://natlawreview.com/sites/default/files/styles/author_profile/public/2025-06/Eliya_France_25.jpg"
+      alt="Eliya France"
+      onerror="this.style.display='none'"
+    />
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <h2>Background</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a legal writer, researcher, and practicing paralegal with a focus on artificial intelligence,
+        technology policy, and the evolving relationship between law and emerging systems. My work spans
+        three domains: legal journalism, paralegal practice, and quantitative policy research.
+      </p>
+      <p>
+        As Deputy Editor of <em>AI &amp; the Law</em> at The National Law Review, I cover AI regulation,
+        legal technology, and the ways courts and legislatures are grappling with algorithmic systems —
+        from New York's RAISE Act to the legal industry's own AI arms race.
+      </p>
+      <p>
+        My research background in data science and public policy — through Columbia University, New America,
+        and Communities Speak — gives me a quantitative lens that I bring to legal analysis. I'm interested
+        in how data, technology, and governance intersect, and in the role lawyers will play in shaping
+        those systems.
+      </p>
+    </div>
+    <ul class="credential-list">
+      <li><strong>Deputy Editor, AI &amp; the Law</strong> — The National Law Review (50K+ readers)</li>
+      <li><strong>Senior Paralegal</strong> — Menkes Law Firm, Brooklyn, NY</li>
+      <li><strong>M.A. Candidate, Quantitative Methods in the Social Sciences</strong> — Columbia University</li>
+      <li><strong>B.A. History, Magna Cum Laude</strong> — Kenyon College</li>
+      <li><strong>Data Researcher</strong> — New America (AI &amp; civic governance)</li>
+      <li><strong>Data Analyst</strong> — Communities Speak (NYC civic engagement)</li>
+      <li>10+ published articles on AI law, legal tech, and regulation</li>
+    </ul>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="writing" style="background: var(--light-gray); max-width: 100%; padding: 5rem 2.5rem;">
+  <div style="max-width: 1000px; margin: 0 auto;">
+    <div class="section-label">Published Work</div>
+    <h2>Selected Writing</h2>
+    <div class="writing-grid">
+
+      <a class="article-card" href="https://natlawreview.com/article/coming-battle-over-new-yorks-raise-act" target="_blank">
+        <span class="date">June 2025</span>
+        <h3>The Coming Battle Over New York's RAISE Act</h3>
+        <span class="pub">The National Law Review</span>
+      </a>
+
+      <a class="article-card" href="https://natlawreview.com/article/inside-legal-industrys-ai-arms-race" target="_blank">
+        <span class="date">August 2025</span>
+        <h3>Inside the Legal Industry's AI Arms Race</h3>
+        <span class="pub">The National Law Review</span>
+      </a>
+
+      <a class="article-card" href="https://natlawreview.com/article/behind-97-claims-ai-universality-among-lawyers-may-be-premature" target="_blank">
+        <span class="date">October 2025</span>
+        <h3>Behind the 97%: Claims of AI "Universality" Among Lawyers May Be Premature</h3>
+        <span class="pub">The National Law Review</span>
+      </a>
+
+      <a class="article-card" href="https://natlawreview.com/article/new-legal-code-hiring-age-artificial-intelligence" target="_blank">
+        <span class="date">December 2025</span>
+        <h3>The New Legal Code: Hiring in the Age of Artificial Intelligence</h3>
+        <span class="pub">The National Law Review</span>
+      </a>
+
+      <a class="article-card" href="https://natlawreview.com/article/washu-laws-bold-bid-become-global-leader-legal-ai" target="_blank">
+        <span class="date">September 2025</span>
+        <h3>WashU Law's Bold Bid to Become the Global Leader in Legal AI</h3>
+        <span class="pub">The National Law Review</span>
+      </a>
+
+      <a class="article-card" href="https://natlawreview.com/article/mississippi-college-school-law-becomes-first-southeast-require-ai-training-all" target="_blank">
+        <span class="date">October 2025</span>
+        <h3>Mississippi College School of Law Becomes First in Southeast to Require AI Training for All Students</h3>
+        <span class="pub">The National Law Review</span>
+      </a>
+
+      <a class="article-card" href="https://natlawreview.com/article/washu-law-cements-leadership-legal-tech-new-global-ai-partnership" target="_blank">
+        <span class="date">December 2025</span>
+        <h3>WashU Law Cements Leadership in Legal Tech with New Global AI Partnership</h3>
+        <span class="pub">The National Law Review</span>
+      </a>
+
+      <a class="article-card" href="https://natlawreview.com/article/case-western-reserve-university-becomes-first-law-school-require-every-1l-student" target="_blank">
+        <span class="date">February 2026</span>
+        <h3>Case Western Reserve University Becomes First Law School to Require Every 1L to Build a Legal Tech Solution</h3>
+        <span class="pub">The National Law Review</span>
+      </a>
+
+    </div>
+    <a class="see-all" href="https://natlawreview.com/author/eliya-france" target="_blank">View all articles at The National Law Review →</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Experience</div>
+  <h2>Work &amp; Research</h2>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-date">2024 – Present</div>
+      <div class="timeline-content">
+        <h3>Deputy Editor, AI &amp; the Law</h3>
+        <div class="org">The National Law Review</div>
+        <p>Editing and writing coverage of artificial intelligence law, regulation, and legal technology for an audience of 50,000+ legal professionals and policymakers. Topics include AI legislation (EU AI Act, state-level bills), algorithmic bias, legal tech adoption, and the intersection of data and the courts.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2024 – Present</div>
+      <div class="timeline-content">
+        <h3>Senior Paralegal</h3>
+        <div class="org">Menkes Law Firm · Brooklyn, NY</div>
+        <p>Litigation and legal research support across a range of matters, developing hands-on knowledge of legal procedure and case management in a fast-paced legal environment.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2023 – 2024</div>
+      <div class="timeline-content">
+        <h3>Data Researcher — AI &amp; Civic Governance</h3>
+        <div class="org">New America (Think Tank) · Washington, DC</div>
+        <p>Researched the potential impacts of artificial intelligence in participatory civic governance. Analyzed policy frameworks at the intersection of algorithmic decision-making and democratic institutions.</p>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">2023</div>
+      <div class="timeline-content">
+        <h3>Research Assistant</h3>
+        <div class="org">Communities Speak · New York City</div>
+        <p>Conducted quantitative data analysis for a NYC-based civic research initiative focused on improving government responsiveness to low-income and minority communities and small businesses. Expanded community data collection across multiple city districts.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section style="background: var(--light-gray); max-width: 100%; padding: 5rem 2.5rem;">
+  <div style="max-width: 1000px; margin: 0 auto;">
+    <div class="section-label">Education</div>
+    <h2>Academic Background</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>Columbia University</h3>
+        <div class="degree">M.A. Candidate · Quantitative Methods in the Social Sciences (QMSS)</div>
+        <div class="year">2023 – Present · New York, NY</div>
+      </div>
+      <div class="edu-card">
+        <h3>Kenyon College</h3>
+        <div class="degree">B.A. History · <strong>Magna Cum Laude</strong></div>
+        <div class="year">Graduated 2023 · Gambier, OH</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="inner">
+    <div class="section-label">Get in Touch</div>
+    <h2>Contact</h2>
+    <p>
+      I'm always open to conversations about AI law, legal technology, policy research,
+      and editorial opportunities. Feel free to reach out.
+    </p>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/eliya-f-3b9b87213/" target="_blank" class="btn btn-gold">LinkedIn</a>
+      <a href="https://natlawreview.com/author/eliya-france" target="_blank" class="btn btn-outline">NLR Articles</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Eliya France &nbsp;·&nbsp; eliya-france.github.io
+</footer>
+
+</body>
+</html>
